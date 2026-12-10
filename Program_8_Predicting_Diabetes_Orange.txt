@@ -1,0 +1,56 @@
+8. Pridicting Diabetes using Decision Tree in Orange Data Mining tool.
+
+WORKFLOW (widgets used)
+File -> Select Columns -> Preprocess -> Data Sampler -> kNN -> Test and Score -> Confusion Matrix
+(Data Sampler also connects directly to Test and Score)
+
+PROCEDURE
+Step 1: Load the Dataset
+Use the "File" widget to load the dataset (e.g., Pima Indians Diabetes dataset).
+Ensure the dataset has medical attributes like Glucose, BMI, Age, etc.
+The target column should be Outcome (0 = No Diabetes, 1 = Diabetes).
+
+Step 2: Select Relevant Features
+Drag the "Select Columns" widget and connect it to the File widget.
+Choose important features like:
+Glucose
+BMI
+Age
+Blood Pressure
+Outcome (Target Variable)
+
+Step 3: Preprocess Data
+Use the "Preprocess" widget to clean and normalize data:
+Handle missing values using mean imputation.
+Normalize numerical features (Min-Max Scaling or Z-score Normalization) for better kNN performance.
+
+Step 4: Split Data into Training and Testing Sets
+Use the "Data Sampler" widget to divide the dataset into:
+80% Training Data
+20% Testing Data
+Ensure the sampling method is random for unbiased results.
+
+Step 5: Train the kNN Model
+Drag the "kNN" widget and connect it to the training data.
+Adjust hyperparameters:
+k (Number of Neighbors): Default is 5, but try 3, 7, or 9.
+Distance Metric: Use Euclidean distance for continuous features.
+Weighting: Choose "Uniform" or "Inverse Distance" weighting.
+
+Step 6: Evaluate the Model
+Drag the "Test & Score" widget and connect it to the kNN model and testing data.
+It calculates performance metrics like:
+Accuracy - Overall correctness of predictions.
+Precision - How many predicted diabetics are actually diabetic?
+Recall - How well the model detects diabetic patients?
+F1-Score - Balance between precision and recall.
+
+Step 7: Visualize the Results
+Use the "Confusion Matrix" widget to analyze model performance.
+It shows True Positives (TP), True Negatives (TN), False Positives (FP), and False Negatives (FN).
+
+OUTPUT (Confusion Matrix, number of instances)
+              Predicted 0   Predicted 1   Total
+Actual 0          312            88         400
+Actual 1          159            56         215
+Total             471           144         615

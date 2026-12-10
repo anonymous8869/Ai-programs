@@ -1,0 +1,76 @@
+9. Perform customer segmentation using k-Means clustering in Orange Data Mining and analyse the results.
+
+WORKFLOW (widgets used)
+File -> Select Columns -> Preprocess -> k-Means -> Scatter Plot
+                                                -> Data Table
+
+STEPS
+Step 1: Load the Dataset
+1. Download the Dataset
+   Mall Customers Dataset (Kaggle)
+   The dataset contains CustomerID, Gender, Age, Annual Income (k$), and Spending Score (1-100).
+2. Open Orange Data Mining Tool
+   Drag and drop the "File" widget.
+   Click the widget and upload the CSV file.
+   Connect it to a "Data Table" widget to view the dataset.
+
+Step 2: Select Relevant Features
+The dataset contains several columns, but we only need a few for segmentation:
+Annual Income (k$) -> How much a customer earns.
+Spending Score (1-100) -> How much a customer spends.
+Age (optional) -> Can help in identifying spending patterns by age.
+How to Select Features in Orange:
+1. Drag and drop the "Select Columns" widget.
+2. Connect it to the "File" widget.
+3. Open the "Select Columns" widget and:
+   Remove: CustomerID (not useful for clustering).
+   Keep as Features: Age, Annual Income, Spending Score.
+4. Click Apply.
+
+Step 3: Normalize Data (Optional but Recommended)
+Since the numerical values in Annual Income and Spending Score have different scales, normalization ensures better clustering results.
+How to Normalize Data in Orange:
+1. Drag and drop the "Preprocess" widget.
+2. Connect it to the "Select Columns" widget.
+3. Open the widget and:
+   Click "Add" -> "Normalize".
+   Choose Min-Max Scaling (scales values between 0 and 1).
+   Click Apply.
+
+Step 4: Apply k-Means Clustering
+1. Drag and drop the "k-Means" widget.
+2. Connect it to the "Preprocess" widget.
+3. Open the "k-Means" widget and:
+   Set k = 3 (or experiment with different values).
+   Click Apply.
+Choosing the Right k:
+You can test k = 3, 4, 5 to see how customer segments change.
+The best k-value can be found using Elbow Method, but Orange does not support it directly.
+
+Step 5: Visualize Clusters
+Scatter Plot (to see Clusters)
+1. Drag and drop the "Scatter Plot" widget.
+2. Connect it to the "k-Means" widget.
+3. Open "Scatter Plot" and:
+   Set X-axis = Annual Income.
+   Set Y-axis = Spending Score.
+   Color by Cluster Labels.
+This will show 3 customer segments based on spending and income.
+Data Table (to see Cluster Assignments)
+1. Drag and drop the "Data Table" widget.
+2. Connect it to "k-Means".
+3. You will now see the cluster labels assigned to each customer.
+
+Step 6: Analyze the Segmentation Results
+After clustering, you will typically see three groups:
+1. High Income - High Spending (Loyal/VIP Customers).
+2. Low Income - High Spending (Impulsive Buyers).
+3. High Income - Low Spending (Careful Spenders).
+
+Step 7: Experiment with Different Cluster Counts
+Change the k-value to see how the segmentation changes.
+Try adding Age to clustering to get different insights.
+Use the "Box Plot" widget to compare spending behavior across clusters.
+
+OUTPUT
+Scatter Plot of Annual Income (k$) vs Spending Score (1-100) coloured by clusters C1, C2, C3 - see screenshot in the practical file.

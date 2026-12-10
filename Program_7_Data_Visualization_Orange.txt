@@ -1,0 +1,57 @@
+7. Perform step wise procedure of Data Visualization using the Orange Data Mining Tool.
+
+WORKFLOW (widgets used)
+File -> Select Columns -> Data Table -> Scatter Plot, Violin Plot, Distributions
+File -> Data Info
+
+PROCEDURE
+Step 1: Launch Orange: Open the Orange Data Mining application.
+
+Step 2: Load Data (File Widget)
+* From the "Data" category in the widget toolbox, drag and drop the "File" widget onto the canvas.
+* Double-click the "File" widget to open its settings.
+* Click the "..." button to browse and select your data file.
+* Ensure the correct data types are assigned to your columns.
+
+Step 3: Select Columns (Select Columns Widget):
+* Drag and drop the "Select Columns" widget from the "Data" category onto the canvas.
+* Connect the output of the "File" widget to the input of the "Select Columns" widget
+  (click and drag from the "File" widget's output circle to the "Select Columns" widget's input circle).
+* Double-click the "Select Columns" widget to open its settings.
+* Choose which columns you want to include or exclude from your analysis. You can select columns by name, data type, or other criteria.
+
+Step 4: Data Table (Data Table Widget):
+* Drag and drop the "Data Table" widget from the "Data" category onto the canvas.
+* Connect the output of the "Select Columns" widget to the input of the "Data Table" widget.
+* Double-click the "Data Table" widget to view your data in a tabular format.
+
+Step 5: Scatter Plot (Scatter Plot Widget):
+* Drag and drop the "Scatter Plot" widget from the "Visualize" category onto the canvas.
+* Connect the output of the "Select Columns" widget to the input of the "Scatter Plot" widget.
+* Double-click the "Scatter Plot" widget to open its settings.
+* Select the columns you want to use for the X and Y axes of the scatter plot.
+* Customize the appearance of the scatter plot as needed (colors, labels, etc.).
+
+Step 6: Violin Plot (Violin Plot Widget):
+* Drag and drop the "Violin Plot" widget from the "Visualize" category onto the canvas.
+* Connect the output of the "Select Columns" widget to the input of the "Violin Plot" widget.
+* Double-click the "Violin Plot" widget to open its settings.
+* Select the column you want to visualize the distribution of.
+
+Step 7: Distributions (Distributions Widget):
+* Drag and drop the "Distributions" widget from the "Visualize" category onto the canvas.
+* Connect the output of the "Select Columns" widget to the input of the "Distributions" widget.
+
+Step 8: Data Info (Data Info Widget):
+* Drag and drop the "Data Info" widget from the "Data" category onto the canvas.
+* Connect the output of the "File" widget to the input of the "Data Info" widget.
+
+Step 9: Connect Data Table Selections (Optional):
+* If you want to replicate the connections from the "Data Table" to the "Scatter Plot," "Violin Plot," and "Distributions" widgets:
+* Click on the "Data Table" widget.
+* In the settings panel, go to the "Send Selection" tab.
+* Choose how you want to send selections (e.g., "Selected Rows").
+* Connect the selection output of the "Data Table" to the inputs of the other widgets.
+
+OUTPUT
+Scatter Plot (sepal length vs sepal width, Iris-setosa / versicolor / virginica), Violin Plot (sepal length by iris class) and Distributions histogram (sepal length) - see screenshots in the practical file.

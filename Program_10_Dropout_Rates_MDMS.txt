@@ -1,0 +1,29 @@
+10. Write a python program to find out dropout rates change during the years surrounding the MDMS launch?
+
+import matplotlib.pyplot as plt
+
+# Data for years and dropout rates
+years = [1994, 1998]
+dropout_rates = [17, 10]
+
+# Create a bar chart
+plt.bar(years, dropout_rates, color=['blue', 'green'])
+
+# Add labels and title
+plt.xlabel('Year')
+plt.ylabel('Dropout Rate (%)')
+plt.title('Dropout Rates Before and After MDMS')
+
+# Show dropout rate values on top of each bar
+for i in range(len(years)):
+    plt.text(years[i], dropout_rates[i] + 0.5, str(dropout_rates[i]) + '%', ha='center')
+
+# Set y-axis limit a bit higher for better visuals
+plt.ylim(0, max(dropout_rates) + 5)
+
+# Display the plot
+plt.show()
+
+# OUTPUT
+# Bar chart titled "Dropout Rates Before and After MDMS":
+# 1994 -> 17%, 1998 -> 10%

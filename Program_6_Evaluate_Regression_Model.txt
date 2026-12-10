@@ -1,0 +1,38 @@
+6. Write a python program to evaluate regression model
+
+#If you are evaluating a regression model,
+#use metrics like Mean Absolute Error (MAE),
+#Mean Squared Error (MSE), and R2 score:
+
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.datasets import make_regression
+
+# Generate synthetic data
+X, y = make_regression(n_samples=100, n_features=1, noise=10, random_state=42)
+
+# Split into train and test sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predictions
+y_pred = model.predict(X_test)
+
+# Evaluation metrics
+mae = mean_absolute_error(y_test, y_pred)
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+# Print results
+print(f"MAE: {mae:.2f}")
+print(f"MSE: {mse:.2f}")
+print(f"R2 Score: {r2:.2f}")
+
+# OUTPUT
+# MAE: 8.42
+# MSE: 104.20
+# R2 Score: 0.94
