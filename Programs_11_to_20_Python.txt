@@ -1,0 +1,1049 @@
+==============================================================
+PROGRAM 11 - STACK OPERATIONS - I
+Aim: Write a python program to perform given operations on the stack
+  i)  Push an object containing Student name, Class and City of student
+  ii) Pop all the objects from the stack and at last display "Stack Empty".
+==============================================================
+
+# Program for adding data into stack
+# Display all the datas
+# Delete data from the stack
+stack = []
+
+# Push Function
+def add():
+    name = input("Enter Student Name: ")
+    clas = int(input("Enter Class: "))
+    city = input("Enter City: ")
+
+    rec = [name, clas, city]
+    stack.append(rec)
+
+    print("Record Added Successfully")
+
+# Display Function
+def display():
+    if len(stack) == 0:
+        print("Stack Empty")
+    else:
+        print("\nStack Contents:")
+        for rec in stack:
+            print(rec)
+
+# Pop Function
+def pop_record():
+    if len(stack) == 0:
+        print("Stack Empty")
+    else:
+        print("Deleted Record:", stack.pop())
+
+# Menu Driven Program
+while True:
+    print("\n1. Add Record")
+    print("2. Display Stack")
+    print("3. Pop Record")
+    print("4. Exit")
+
+    ch = int(input("Enter your choice: "))
+
+    if ch == 1:
+        add()
+
+    elif ch == 2:
+        display()
+
+    elif ch == 3:
+        pop_record()
+
+    elif ch == 4:
+        break
+
+    else:
+        print("Invalid Choice")
+
+OUTPUT 11:
+1. Add Record / 2. Display Stack / 3. Pop Record / 4. Exit
+Enter your choice: 1
+Enter Student Name: Keerthi
+Enter Class: 12
+Enter City: Delhi
+Record Added Successfully
+Enter your choice: 1
+Enter Student Name: Bavana
+Enter Class: 11
+Enter City: Delhi
+Record Added Successfully
+Enter your choice: 2
+Stack Contents:
+['Keerthi', 12, 'Delhi']
+['Bavana', 11, 'Delhi']
+Enter your choice: 3
+Deleted Record: ['Bavana', 11, 'Delhi']
+Enter your choice: 3
+Deleted Record: ['Keerthi', 12, 'Delhi']
+Enter your choice: 3
+Stack Empty
+Enter your choice: 4
+
+RESULT: Thus the above program is executed successfully and the output is verified.
+
+
+==============================================================
+PROGRAM 12 - TEXT FILES - III
+Aim: Write the python program to count and display the number of 5 letter words in a text file
+==============================================================
+
+# Program to count and display the number of 5 letter words in a text file
+# Function to write data into the file
+def WriteFile():
+    f = open("Sample.txt", "w")
+
+    text = input("Enter the text: ")
+    f.write(text)
+
+    f.close()
+    print("Data written successfully.")
+
+# Function to count 5-letter words
+def Count5Words():
+    f = open("Sample.txt", "r")
+
+    data = f.read()
+    words = data.split()
+
+    count = 0
+
+    print("\n5 Letter Words:")
+    for word in words:
+        if len(word) == 5:
+            print(word)
+            count += 1
+
+    print("Number of 5 letter words =", count)
+
+    f.close()
+
+# Main Program
+WriteFile()
+Count5Words()
+
+OUTPUT 12:
+Enter the text: Rahul lives in Delhi city
+Data written successfully.
+
+5 Letter Words:
+Rahul
+lives
+Delhi
+Number of 5 letter words = 3
+
+RESULT: Thus the above program is executed successfully and the output is verified.
+
+
+==============================================================
+PROGRAM 13 - CSV FILES - III
+Aim: Write a menu-driven python program to perform the following operations:
+  - Add Records
+  - Display Records
+  - Update Quantity
+  - Skip Header Row during Update
+==============================================================
+
+# Program for adding records into csv file
+# Updating the records in the csv file
+import csv
+
+# Add Records
+def add_record():
+    f = open("Inventory.csv", "a", newline="")
+    w = csv.writer(f)
+
+    n = int(input("Enter number of items: "))
+
+    for i in range(n):
+        print("\nEnter details of Item", i + 1)
+
+        itemid = input("Enter Item ID: ")
+        itemname = input("Enter Item Name: ")
+        qty = int(input("Enter Quantity: "))
+        price = float(input("Enter Price: "))
+
+        total = qty * price
+
+        w.writerow([itemid, itemname, qty, price, total])
+
+    f.close()
+    print("Records Added Successfully")
+
+# Display Records
+def display():
+    f = open("Inventory.csv", "r")
+    r = csv.reader(f)
+
+    for rec in r:
+        print(rec)
+
+    f.close()
+
+# Update Quantity and Total
+def update():
+    data = []
+
+    itemid = input("Enter Item ID to update: ")
+    newqty = int(input("Enter New Quantity: "))
+
+    with open("Inventory.csv", "r") as f:
+        r = csv.reader(f)
+
+        header = next(r)      # Skip Header
+
+        for rec in r:
+            if rec[0] == itemid:
+                rec[2] = str(newqty)
+
+                price = float(rec[3])
+                rec[4] = str(newqty * price)
+
+            data.append(rec)
+
+    with open("Inventory.csv", "w", newline="") as f:
+        w = csv.writer(f)
+
+        w.writerow(header)
+        w.writerows(data)
+
+    print("Record Updated Successfully")
+
+# Main Menu
+while True:
+    print("\n----- INVENTORY MENU -----")
+
+    print("1. Add Record")
+    print("2. Display Records")
+    print("3. Update Quantity")
+    print("4. Exit")
+
+    ch = int(input("Enter your choice: "))
+
+    if ch == 1:
+        add_record()
+
+    elif ch == 2:
+        display()
+
+    elif ch == 3:
+        update()
+
+    elif ch == 4:
+        print("Program Ended")
+        break
+
+    else:
+        print("Invalid Choice")
+
+OUTPUT 13:
+----- INVENTORY MENU -----
+Enter your choice: 1
+Enter number of items: 3
+Enter details of Item 1: ID 1, Pen, Qty 4, Price 60
+Enter details of Item 2: ID 2, Pencil, Qty 5, Price 10
+Enter details of Item 3: ID 3, Color Pens, Qty 6, Price 500
+Records Added Successfully
+Enter your choice: 2
+['1', 'Pen', '4', '60.0', '240.0']
+['2', 'Pencil', '5', '10.0', '50.0']
+['3', 'Color Pens', '6', '500.0', '3000.0']
+Enter your choice: 3
+Enter Item ID to update: 2
+Enter New Quantity: 7
+Record Updated Successfully
+
+RESULT: Thus the above program is executed successfully and the output is verified.
+
+
+==============================================================
+PROGRAM 14 - BINARY FILE - III
+Aim: Write the menu driven python program to perform the following operations in binary file.
+  a) Create_Phone() to create binary file with data
+  b) Phone_update() to retrieve each record and display the Model, Old Price
+     and New Price and enhance the phone prices by 20%.
+==============================================================
+
+# Program for add record into binary file
+# Update the information in the file
+import pickle
+
+# Create File
+def Create_Phone():
+    f = open("Phone.dat", "ab")
+
+    n = int(input("Enter number of smartphones: "))
+
+    for i in range(n):
+        print("\nEnter details of Phone", i + 1)
+
+        model = input("Enter Model Name: ")
+        price = float(input("Enter Price: "))
+
+        rec = [model, price]
+        pickle.dump(rec, f)
+
+    f.close()
+    print("Records Added Successfully")
+
+# Update Price by 20%
+def Phone_update():
+    data = []
+
+    f = open("Phone.dat", "rb")
+
+    try:
+        while True:
+            rec = pickle.load(f)
+
+            old_price = rec[1]
+            new_price = old_price + (old_price * 20 / 100)
+
+            rec[1] = new_price
+            data.append(rec)
+
+    except EOFError:
+        f.close()
+
+    f = open("Phone.dat", "wb")
+
+    for rec in data:
+        pickle.dump(rec, f)
+
+    f.close()
+
+    print("Prices Updated Successfully")
+
+# Display Records
+def Display():
+    f = open("Phone.dat", "rb")
+
+    print("\nModel\t\tPrice")
+    print("-" * 30)
+
+    try:
+        while True:
+            rec = pickle.load(f)
+            print(rec[0], "\t", rec[1])
+
+    except EOFError:
+        f.close()
+
+# Menu Driven Program
+while True:
+    print("\n----- PHONE MENU -----")
+    print("1. Add Phone Records")
+    print("2. Update Price by 20%")
+    print("3. Display Records")
+    print("4. Exit")
+
+    ch = int(input("Enter your choice: "))
+
+    if ch == 1:
+        Create_Phone()
+
+    elif ch == 2:
+        Phone_update()
+
+    elif ch == 3:
+        Display()
+
+    elif ch == 4:
+        print("Program Ended")
+        break
+
+    else:
+        print("Invalid Choice")
+
+OUTPUT 14:
+----- PHONE MENU -----
+Enter your choice: 1
+Enter number of smartphones: 3
+Enter details of Phone 1: SamsungA54, 50000
+Enter details of Phone 2: iPhone15, 70000
+Enter details of Phone 3: OnePlus12, 80000
+Records Added Successfully
+Enter your choice: 2
+Prices Updated Successfully
+Enter your choice: 3
+Model           Price
+------------------------------
+SamsungA54       60000.0
+iPhone15         84000.0
+OnePlus12        96000.0
+Enter your choice: 4
+Program Ended
+
+RESULT: Thus the above program is executed successfully and the output is verified.
+
+
+==============================================================
+PROGRAM 15 - STACK OPERATIONS - II
+Aim: Write a program, with separate functions to perform the following operations:
+  - Push the keys of the dictionary into a stack, where the corresponding value is less than 25000.
+  - Pop and display the content of the stack.
+==============================================================
+
+# Program for adding elements into stack
+# deleting elements from the stack
+EMP = {
+    "EOP1": 16000,
+    "EOP2": 28000,
+    "EOP3": 19000,
+    "EOP4": 15000,
+    "EOP5": 30000
+}
+
+stack = []
+
+# Push function (salary < 25000)
+def push_stack():
+    for emp in EMP:
+        if EMP[emp] < 25000:
+            stack.append(emp)
+
+    print("Employees pushed into stack successfully")
+
+# Pop function
+def pop_stack():
+    if len(stack) == 0:
+        print("Stack Empty")
+    else:
+        print("Popped Elements:")
+        while len(stack) > 0:
+            print(stack.pop())
+
+# Menu Driven Program
+while True:
+    print("\n----- MENU -----")
+    print("1. Push into Stack")
+    print("2. Pop & Display Stack")
+    print("3. Exit")
+
+    ch = int(input("Enter choice: "))
+
+    if ch == 1:
+        push_stack()
+
+    elif ch == 2:
+        pop_stack()
+
+    elif ch == 3:
+        print("Program Ended")
+        break
+
+    else:
+        print("Invalid Choice")
+
+OUTPUT 15:
+----- MENU -----
+Enter choice: 1
+Employees pushed into stack successfully
+Enter choice: 2
+Popped Elements:
+EOP4
+EOP3
+EOP1
+Enter choice: 2
+Stack Empty
+
+RESULT: Thus the above program is executed successfully and the output is verified.
+
+
+==============================================================
+PROGRAM 16 - OTP VERIFICATION USING RANDOM FUNCTION
+Aim: Write a python program to verify the OTP using Random function
+==============================================================
+
+# Program for OTP verification system
+import random
+
+otp = random.randint(1000, 9999)
+print("OTP Sent:", otp)
+
+user = int(input("Enter OTP: "))
+
+if user == otp:
+    print("Verified")
+else:
+    print("Incorrect OTP")
+
+OUTPUT 16:
+OTP Sent: 4938
+Enter OTP: 4938
+Verified
+
+OTP Sent: 1136
+Enter OTP: 2345
+Incorrect OTP
+
+RESULT: Thus the above program is executed successfully and the output is verified.
+
+
+==============================================================
+PROGRAM 17 - MySQL: Library database (create, insert, show, update)
+==============================================================
+
+# Python program to integrate mysql with python by importing mysql module
+'''To create database 'Librarydb' ,
+to create table 'Books' ,to insert records into the table, to retrieve the records,
+to update  the records in the table.'''
+import mysql.connector
+# code to create database - 'Librarydb'
+def Create_DB():
+    try:
+        mycon=mysql.connector.connect(host='localhost',user='root',password='tiger')
+        mycursor=mycon.cursor()
+        mycursor.execute("CREATE DATABASE LibraryDB")
+        print("Database created successfully")
+    except:
+        print("Database already exists...")
+# Code to create table - 'Books'
+def Create_Table():
+    try:
+        mycursor.execute("CREATE TABLE IF NOT EXISTS Books(BookId integer(10)PRIMARY KEY, \
+                    BookName varchar(25) NOT NULL, Author varchar(25)  , \
+                    Price  numeric(10,2) )")
+        print("Table created successfully")
+    except:
+        print("Table already exists..Unable to create table")
+
+# code to Insert records into the table
+def Insert_Record():
+    try:
+        while(1):
+            bid=int(input("Enter the book id : "))
+            bname=input("Enter the book name : ")
+            author=input("Enter the author name : ")
+            price=float(input("Enter the Price : "))
+            query="INSERT INTO Books VALUES({},'{}','{}',{})".format(bid,bname,author,price)
+            mycursor.execute(query)
+            print("Record added successfully")
+            mycon.commit()
+            option=input("Want to add more record ? Press y for yes : ")
+            if(option!='y'):
+                break
+    except:
+        mycon.rollback()
+        print("Unable to insert record")
+
+# code to retrieve records from the table
+def Show_Record():
+    try:
+        mycursor.execute("SELECT * FROM Books")
+        records=mycursor.fetchall()
+        print('*'*65)
+        for x in records:
+            print("Book Id : ",x[0])
+            print("Book Name : ",x[1])
+            print("Author : ",x[2])
+            print("Price : ",x[3])
+            print('*'*65)
+        print(mycursor.rowcount,"records retrieved from the table  Books")
+    except:
+        print("Unable to retrieve records")
+# code to update records in the table
+def Update_Record():
+    try:
+        bid=int(input("Enter the Book id whose detail you want to update : "))
+        cost=int(input("Enter the new price of the book : "))
+        sql="UPDATE Books SET Price={} WHERE BookId={}".format(cost,bid)
+        mycursor.execute(sql)
+        mycon.commit()
+        print(mycursor.rowcount,"records updated in the table Books")
+    except:
+        mycon.rollback()
+        print("Unable to update records")
+# Main Segment
+Create_DB()
+try:
+    mycon=mysql.connector.connect(host='localhost',user='root',password='tiger',database='LibraryDB')
+    mycursor=mycon.cursor()
+    mycursor.execute("USE LibraryDB")
+    print("Successfully connected to 'Library' database")
+except:
+    print("Unable to connect to database")
+while(1):
+    print('''
+1. CREATE TABLE
+2. INSERT RECORDS
+3. DISPLAY RECORDS
+4. UPDATE RECORDS
+5. EXIT''')
+    ch=int(input("Enter your choice : "))
+    if(ch==1):
+        Create_Table()
+    elif(ch==2):
+        Insert_Record()
+    elif(ch==3):
+        Show_Record()
+    elif(ch==4):
+        Update_Record()
+    elif(ch==5):
+        break
+    else:
+        print("Invalid choice ....Try again")
+
+OUTPUT 17:
+Database already exists...
+Successfully connected to 'Library' database
+Enter your choice : 1
+Table created successfully
+Enter your choice : 2
+Enter the book id : 1200
+Enter the book name : The India Story
+Enter the author name : Bimal Jalal
+Enter the Price : 1500
+Record added successfully
+Want to add more record ? Press y for yes : n
+Enter your choice : 3
+*****************************************************************
+Book Id :  1200
+Book Name :  The India Story
+Author :  Bimal Jalal
+Price :  1500.00
+*****************************************************************
+1 records retrieved from the table  Books
+Enter your choice : 4
+Enter the Book id whose detail you want to update : 1200
+Enter the new price of the book : 1000
+1 records updated in the table Books
+Enter your choice : 5
+
+
+==============================================================
+PROGRAM 18 - MySQL: Employee database (create, alter, insert, show)
+==============================================================
+
+#  Integrating mysql with python by importing mysql module to create database connectivity application
+'''To create database 'empdb' , and
+to create and alter table employee and insert records into the table & to retrieve the records'''
+import mysql.connector
+# code to create database - 'empdb'
+def CreateDB():
+    try:
+        mycon=mysql.connector.connect(host='localhost',user='root',password='tiger')
+        mycursor=mycon.cursor()
+        mycursor.execute("CREATE DATABASE empdb")
+        print("Database created successfully")
+    except:
+        print("Database already exists ")
+        mycon.close()
+# Code to create table - 'employee'
+def CreateTable():
+    try:
+        mycursor.execute("CREATE TABLE IF NOT EXISTS employee \
+                    (EmpId integer(10)  PRIMARY KEY,\
+                    EmpName varchar(25) NOT NULL, \
+                    Joindate date ,\
+                    Salary  numeric(10,2))")
+        print("Table created successfully ")
+    except:
+        print("Table already exists..Unable to create table")
+# Code to alter table structure - 'employee'
+def AlterTable():
+    try:
+        mycursor.execute("ALTER TABLE employee ADD COLUMN \
+                    PhoneNumber varchar(35) UNIQUE")
+        print(""" New column 'PhoneNumber'is added to the table
+                employee with the 'Unique' constraint""")
+    except:
+        print("Unable to alter table employee")
+# code to Insert records into the table
+def InsertData():
+    try:
+        while(1):
+            eid=int(input("Enter the employee id : "))
+            ename=input("Enter the employee name : ")
+            jdate=input("Enter the joining date(yyyymmdd): ")
+            sal=float(input("Enter the employee salary : "))
+            ph=input("Enter the Phone Number : ")
+            query="INSERT INTO employee VALUES({},'{}','{}',{},'{}')".format(eid,ename,jdate,sal,ph)
+            mycursor.execute(query)
+            print("Record added successfully")
+            mycon.commit()
+            option=input("Want to add more record ? Press y for yes : ")
+            if(option.lower()!='y'):
+                break
+    except:
+        mycon.rollback()
+        print("Unable to insert record")
+# code to retrieve records from the table
+def ShowData():
+    try:
+        mycursor.execute("SELECT * FROM employee")
+        records=mycursor.fetchall()
+        print('*'*40)
+        for x in records:
+            print("Employee ID : ",x[0])
+            print("Employee Name : ",x[1])
+            print("Date of Joining : ",x[2])
+            print("Salary : ",x[3])
+            print("Phone No :",x[4])
+            print('*'*40)
+        print(mycursor.rowcount,"records retrieved from the table employee")
+    except:
+        print("Unable to retrieve records")
+# Main Segment
+CreateDB()
+try:
+    mycon=mysql.connector.connect(host='localhost',user='root',password='tiger',database='empdb')
+    mycursor=mycon.cursor()
+    mycursor.execute("USE empdb")
+    print("Successfully connected to database")
+except:
+    print("Unable to connect to database")
+while(1):
+    print('''
+1. CREATE TABLE
+2. ALTER TABLE
+3. INSERT RECORDS
+4. DISPLAY RECORDS
+5. EXIT''')
+    ch=int(input("Enter your choice : "))
+    if(ch==1):
+        CreateTable()
+    elif(ch==2):
+        AlterTable()
+    elif(ch==3):
+        InsertData()
+    elif(ch==4):
+        ShowData()
+    elif(ch==5):
+        break
+    else:
+        print("Invalid choice ....Try again")
+
+OUTPUT 18:
+Database created successfully
+Successfully connected to database
+Enter your choice : 1
+Table created successfully
+Enter your choice : 2
+ New column 'PhoneNumber'is added to the table
+                employee with the 'Unique' constraint
+Enter your choice : 3
+Enter the employee id : 101
+Enter the employee name : RAGAVAN
+Enter the joining date(yyyymmdd): 19900912
+Enter the employee salary : 23000
+Enter the Phone Number : 8798657654
+Record added successfully
+Want to add more record ? Press y for yes : Y
+Enter the employee id : 102
+Enter the employee name : ADHAVAN
+Enter the joining date(yyyymmdd): 19940423
+Enter the employee salary : 45000
+Enter the Phone Number : 6754987698
+Record added successfully
+Want to add more record ? Press y for yes : N
+Enter your choice : 4
+****************************************
+Employee ID :  101
+Employee Name :  RAGAVAN
+Date of Joining :  1990-09-12
+Salary :  23000.00
+Phone No : 8798657654
+****************************************
+Employee ID :  102
+Employee Name :  ADHAVAN
+Date of Joining :  1994-04-23
+Salary :  45000.00
+Phone No : 6754987698
+****************************************
+2 records retrieved from the table employee
+Enter your choice : 5
+
+
+==============================================================
+PROGRAM 19 - MySQL: Student database (aggregate functions, ORDER BY, GROUP BY)
+==============================================================
+
+# Python program to integrate mysql with python by importing mysql module
+'''To create database 'studentdb' ,
+to create table student and insert records into the table & to retrieve the records
+and to implement aggregate functions'''
+import mysql.connector
+# code to create database - 'Studentdb'
+def Create_DB():
+    try:
+        mycon=mysql.connector.connect(host='localhost',user='root',password='tiger')
+        mycursor=mycon.cursor()
+        mycursor.execute("CREATE DATABASE Studentdb")
+        print("Database created successfully")
+    except:
+        print("Database already exists")
+# Code to create table - 'student'
+def CreateTable():
+    try:
+        mycursor.execute("CREATE TABLE IF NOT EXISTS student(RollNo integer(10) PRIMARY KEY,\
+                                   Name varchar(25) NOT NULL,Class varchar(5),Sec char(1),\
+                                   Marks decimal(10,2) ,Grade varchar(10))")
+        print("Table created successfully")
+    except:
+        print("Unable to create table")
+
+# code to Insert records into the table
+def InsertRecord():
+    try:
+        while(1):
+            rno=int(input("Enter the roll number of the student : "))
+            name=input("Enter the student name : ")
+            cs=input("Enter the class : ")
+            sec=input("Enter the section : ")
+            marks=float(input("Enter the total marks : "))
+            grade=input("Enter the grade : ")
+            query="INSERT INTO student VALUES({},'{}','{}','{}',{},'{}')".format(rno,name,cs,sec,marks,grade)
+            mycursor.execute(query)
+            print("Record added successfully")
+            mycon.commit()
+            option=input("Want to add more record ? Press y for yes")
+            if(option!='y'):
+                break
+    except:
+        mycon.rollback()
+        print("Unable to insert record")
+# code to retrieve records from the table
+def ShowRecord():
+    try:
+        mycursor.execute("SELECT * FROM student")
+        records=mycursor.fetchall()
+        print('*'*80)
+        print("ROLL NO  NAME       CLASS   SEC MARKS   GRADE")
+        print('*'*80)
+        for x in records:
+            print(x[0],'\t',x[1],'\t',x[2],'\t',x[3],'\t',x[4],'\t',x[5])
+        print('*'*80)
+        print(mycursor.rowcount,"records retrieved from the table employee")
+    except:
+        print("Unable to retrieve records")
+
+#Code to implement aggregate function 'count'
+def count_aggr():
+    try:
+        mycursor.execute("SELECT count(*) FROM student")
+        print("Total Number of Records : ",end=' ')
+        for x in mycursor:
+            print(x[0])
+        mycursor.execute("SELECT Grade,count(*) FROM student GROUP BY Grade ORDER BY Grade")
+        print("Number of Records Gradewise in sorted order : ")
+        print("GRADE   COUNT")
+        for x in mycursor:
+            print(x[0],'\t',x[1])
+    except:
+        print("Unable to execute the aggregate function count")
+#Code to implement aggregate function 'max'
+def max_aggr():
+    try:
+        mycursor.execute("SELECT Sec ,max(Marks)  FROM student GROUP BY Sec")
+        print("Maximum mark in each section : ")
+        print("SEC - MAX_MARKS")
+        for x in mycursor:
+            print(x[0],'\t',x[1])
+    except:
+        print("Unable to execute max function")
+# Main Segment
+Create_DB()
+try:
+    mycon=mysql.connector.connect(host='localhost',user='root',password='tiger',database='Studentdb')
+    mycursor=mycon.cursor()
+    mycursor.execute("USE Studentdb")
+    print("Successfully connected to 'Studentdb' database")
+except:
+    print("Unable to connect to database")
+while(1):
+    print('''1. CREATE TABLE 2. INSERT RECORDS 3. DISPLAY RECORDS
+AGGREGATE FUNCTIONS - 4. count 5.max 6.EXIT''')
+    ch=int(input("Enter your choice : "))
+    if(ch==1):
+        CreateTable()
+    elif(ch==2):
+        InsertRecord()
+    elif(ch==3):
+        ShowRecord()
+    elif(ch==4):
+        count_aggr()
+    elif(ch==5):
+        max_aggr()
+    elif(ch==6):
+        break
+    else:
+        print("Invalid choice ....Try again")
+
+OUTPUT 19:
+Database already exists
+Successfully connected to 'Studentdb' database
+Enter your choice : 1
+Table created successfully
+Enter your choice : 2
+Enter the roll number of the student : 100
+Enter the student name : karthik
+Enter the class : X
+Enter the section : A
+Enter the total marks : 98
+Enter the grade : A
+Record added successfully
+Want to add more record ? Press y for yesY
+Enter the roll number of the student : 101
+Enter the student name : KRITHIK
+Enter the class : X
+Enter the section : A
+Enter the total marks : 78
+Enter the grade : B
+Record added successfully
+Want to add more record ? Press y for yesN
+Enter your choice : 3
+********************************************************************************
+ROLL NO  NAME       CLASS   SEC MARKS   GRADE
+********************************************************************************
+100      karthik    X       A       98.00   A
+101      KRITHIK    X       A       78.00   B
+********************************************************************************
+2 records retrieved from the table employee
+Enter your choice : 4
+Total Number of Records :  2
+Number of Records Gradewise in sorted order :
+GRADE   COUNT
+A        1
+B        1
+Enter your choice : 5
+Maximum mark in each section :
+SEC - MAX_MARKS
+A        98.00
+Enter your choice : 6
+
+
+==============================================================
+PROGRAM 20 - MySQL: Shopping database (create, insert, show, delete)
+==============================================================
+
+# Python program to integrate mysql with python by importing mysql module
+'''To create database 'Shoppingdb'  and
+to create table students ,to insert records into the table, to retrieve the records,
+to  delete the records from the table.'''
+import mysql.connector
+# code to create database - 'ShoppingDB'
+def Create_DB():
+    try:
+        mycon=mysql.connector.connect(host='localhost',user='root',password='tiger')
+        mycursor=mycon.cursor()
+        mycursor.execute("CREATE DATABASE ShoppingDB")
+        print("Database created successfully")
+    except:
+        print("Database already exists...")
+# Code to create table - 'Items'
+def Create_Table():
+    try:
+        mycursor.execute("CREATE TABLE IF NOT EXISTS Items(ItemCode integer(10) PRIMARY KEY \
+                         ItemName varchar(25) NOT NULL,  Price  numeric(10,2))")
+        print("Table created successfully")
+    except:
+        print("Unable to create table")
+# code to Insert records into the table
+def Insert_Record():
+    try:
+        while(1):
+            Itemcode=int(input("Enter the Item code : "))
+            Itemname=input("Enter the Item name : ")
+            price=float(input("Enter the Price : "))
+            query="INSERT INTO Items VALUES({},'{}',{})".format(Itemcode,Itemname,price)
+            mycursor.execute(query)
+            print("Record added successfully")
+            mycon.commit()
+            option=input("Want to add more record ? Press y for yes : ")
+            if(option!='y'):
+                break
+    except:
+        mycon.rollback()
+        print("Unable to insert record")
+# code to retrieve records from the table
+def Show_Record():
+    try:
+        mycursor.execute("SELECT * FROM Items")
+        records=mycursor.fetchall()
+        print('*'*65)
+        print("ITEMCODE         ITEM NAME       PRICE")
+        print('*'*65)
+        for x in records:
+            print(x[0],'\t\t',x[1],'\t\t',x[2])
+        print('*'*65)
+        print(mycursor.rowcount,"records retrieved from the table  Items")
+    except:
+        print("Unable to retrieve records")
+# code to delete records from the table
+def Del_Record():
+    try:
+        Itemcode=int(input("Enter the Item code which you want to delete : "))
+        sql="DELETE FROM Items  WHERE  Itemcode={}".format(Itemcode)
+        mycursor.execute(sql)
+        mycon.commit()
+        print(mycursor.rowcount,"records deleted from the table Items")
+    except:
+        mycon.rollback()
+        print("Unable to delete records")
+# Main Segment
+Create_DB()
+try:
+    mycon=mysql.connector.connect(host='localhost',user='root',password='tiger',database='ShoppingDB')
+    mycursor=mycon.cursor()
+    mycursor.execute("USE ShoppingDB")
+    print("Successfully connected to 'ShoppingDB' database")
+except:
+    print("Unable to connect to database")
+while(1):
+    print('''
+1. CREATE TABLE
+2. INSERT RECORDS
+3. DISPLAY RECORDS
+4. DELETE RECORDS
+5. EXIT''')
+    ch=int(input("Enter your choice : "))
+    if(ch==1):
+        Create_Table()
+    elif(ch==2):
+        Insert_Record()
+    elif(ch==3):
+        Show_Record()
+    elif(ch==4):
+        Del_Record()
+    elif(ch==5):
+        break
+    else:
+        print("Invalid choice ....Try again")
+
+OUTPUT 20:
+Database already exists...
+Successfully connected to 'ShoppingDB' database
+Enter your choice : 1
+Table created successfully
+Enter your choice : 2
+Enter the Item code : 100
+Enter the Item name : PRINTER
+Enter the Price : 5000
+Record added successfully
+Want to add more record ? Press y for yes : Y
+Enter the Item code : 101
+Enter the Item name : SPEAKER
+Enter the Price : 4000
+Record added successfully
+Want to add more record ? Press y for yes : N
+Enter your choice : 3
+*****************************************************************
+ITEMCODE         ITEM NAME       PRICE
+*****************************************************************
+100                      PRINTER                         5000.00
+101                      SPEAKER                         4000.00
+*****************************************************************
+2 records retrieved from the table  Items
+Enter your choice : 4
+Enter the Item code which you want to delete : 100
+1 records deleted from the table Items
+Enter your choice : 3
+101                      SPEAKER                         4000.00
+1 records retrieved from the table  Items
+Enter your choice : 5
